@@ -1,0 +1,45 @@
+"""
+Sample marketplace dataset for testing and validation.
+Contains product listings from the Resellpur marketplace.
+"""
+
+import pandas as pd
+import io
+
+# Sample marketplace dataset
+CSV_DATA = """id,title,category,brand,condition,age_months,asking_price,location
+1,iPhone 12,Mobile,Apple,Good,24,35000,Mumbai
+2,Redmi Note 11,Mobile,Xiaomi,Like New,8,11000,Delhi
+3,OnePlus Nord 2,Mobile,OnePlus,Fair,30,15000,Bangalore
+4,Dell Inspiron Laptop,Laptop,Dell,Good,36,28000,Pune
+5,HP Pavilion Gaming,Laptop,HP,Like New,12,45000,Hyderabad
+6,Samsung Galaxy S21,Mobile,Samsung,Good,20,32000,Chennai
+7,Nike Air Max Shoes,Fashion,Nike,Like New,6,4000,Kolkata
+8,Sofa Set,Furniture,UrbanLadder,Good,48,12000,Gurgaon
+9,LG Smart TV 43 inch,Electronics,LG,Good,18,22000,Jaipur
+10,Canon EOS 200D Camera,Camera,Canon,Like New,14,32000,Ahmedabad
+11,MacBook Air 2020,Laptop,Apple,Good,30,55000,Mumbai
+12,Motorola G60,Mobile,Motorola,Fair,28,9000,Delhi
+13,Wooden Dining Table,Furniture,Ikea,Good,40,15000,Bangalore
+14,Adidas Ultraboost Shoes,Fashion,Adidas,Like New,10,5000,Pune
+15,PlayStation 4,Electronics,Sony,Good,60,18000,Hyderabad
+"""
+
+def load_sample_dataset() -> pd.DataFrame:
+    """
+    Load the sample marketplace dataset.
+    
+    Returns:
+        pandas DataFrame containing the sample marketplace data
+    """
+    return pd.read_csv(io.StringIO(CSV_DATA))
+
+def get_sample_products() -> list:
+    """
+    Get a list of sample products for testing.
+    
+    Returns:
+        List of dictionaries containing product information
+    """
+    df = load_sample_dataset()
+    return df.to_dict('records')
